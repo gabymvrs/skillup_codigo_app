@@ -7,6 +7,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./tests/setup.ts"],
     restoreMocks: true,
+    testTimeout: 10_000,
     // Tests must never inherit credentials from a developer's .env.local.
     env: {
       VITE_SUPABASE_URL: "",

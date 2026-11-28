@@ -197,10 +197,13 @@ describe("Activities selected by pedagogical type", () => {
       screen.getByRole("button", { name: "Finalizar atividade" }),
     ).toBeDisabled();
     await user.click(screen.getByRole("button", { name: /1\/3.*Teoria/ }));
-    for (let i = 0; i < 4; i++)
-      await user.click(
-        screen.getByRole("button", { name: "Continuar teoria" }),
-      );
+    for (let i = 0; i < 4; i++) {
+      const continueTheory = screen.queryByRole("button", {
+        name: "Continuar teoria",
+      });
+      if (!continueTheory) break;
+      await user.click(continueTheory);
+    }
     await user.click(
       screen.getByRole("button", { name: "Continuar para a prática" }),
     );

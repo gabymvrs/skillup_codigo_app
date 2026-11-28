@@ -544,12 +544,14 @@ describe("Final interaction regressions", () => {
       within(dialog).getByRole("button", { name: "Enviar mensagem" }),
     );
     await user.click(within(dialog).getByRole("button", { name: "Fechar" }));
-    expect(screen.queryByRole("log")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("log", { name: "Conversa com o bot" }),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Dúvidas?" }));
     expect(
-      within(screen.getByRole("log")).getByText(
-        "Esqueci minha senha de acesso",
-      ),
+      within(
+        screen.getByRole("log", { name: "Conversa com o bot" }),
+      ).getByText("Esqueci minha senha de acesso"),
     ).toBeInTheDocument();
   });
 });
