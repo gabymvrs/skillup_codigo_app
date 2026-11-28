@@ -223,6 +223,7 @@ describe("Activities selected by pedagogical type", () => {
     const user = userEvent.setup();
     app("/app/aprenda/pratica");
     await screen.findByRole("heading", { name: "Ações rápidas" });
+    await user.click(screen.getByRole("button", { name: "Dinâmica" }));
     expect(
       screen.getByRole("heading", { name: "Dinâmicas interativas" }),
     ).toBeVisible();
@@ -248,6 +249,8 @@ describe("Activities selected by pedagogical type", () => {
       }),
     );
     expect(screen.getByRole("dialog")).toHaveClass("modal-fullscreen");
+    expect(document.documentElement).toHaveStyle({ overflow: "hidden" });
+    expect(document.body).toHaveStyle({ overflow: "hidden" });
     expect(screen.getByRole("dialog")).toHaveTextContent(
       "Distinguir as regras das portas AND, OR e NOT",
     );
@@ -270,5 +273,8 @@ describe("Activities selected by pedagogical type", () => {
     expect(
       screen.queryByRole("link", { name: "Laboratório" }),
     ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Fechar" }));
+    expect(document.documentElement.style.overflow).toBe("");
+    expect(document.body.style.overflow).toBe("");
   });
 });

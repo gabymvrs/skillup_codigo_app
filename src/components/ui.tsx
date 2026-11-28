@@ -374,12 +374,19 @@ export function Modal({
   useEffect(() => {
     last.current = document.activeElement as HTMLElement;
     const dialog = ref.current;
-    const previousOverflow = document.body.style.overflow;
-    if (fullScreen) document.body.style.overflow = "hidden";
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    if (fullScreen) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    }
     if (dialog && !dialog.open) dialog.showModal();
     return () => {
       dialog?.close();
-      if (fullScreen) document.body.style.overflow = previousOverflow;
+      if (fullScreen) {
+        document.body.style.overflow = previousBodyOverflow;
+        document.documentElement.style.overflow = previousRootOverflow;
+      }
       last.current?.focus();
     };
   }, [fullScreen]);
