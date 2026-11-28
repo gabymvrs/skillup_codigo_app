@@ -22,6 +22,7 @@ import { useData } from "../state/DataContext";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { initialAnswer, answerReady } from "./ExerciseFields";
 import { LearningResources } from "./LearningResources";
+import { TrailSimulation } from "../features/simulations/TrailSimulation";
 import {
   ActionFeedback,
   Badge,
@@ -493,6 +494,7 @@ export function LessonSession({
                       no último passo.
                     </Notice>
                   )}
+                  <TrailSimulation moduleId={module.id} />
                   {isLogicKind(state.plan.dynamic.kind) && (
                     <LogicExperiment
                       kind={state.plan.dynamic.kind}

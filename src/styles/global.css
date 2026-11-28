@@ -2264,6 +2264,30 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   color: var(--secondary);
   font-weight: 600;
 }
+.lesson-embedded-simulation {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 24px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid #b9c9e8;
+  border-radius: var(--radius);
+  background: #f8faff;
+}
+.lesson-embedded-simulation-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d8e1f2;
+}
+.lesson-embedded-simulation-heading span {
+  color: var(--primary);
+  font-weight: 800;
+}
+.lesson-embedded-simulation-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.lesson-embedded-simulation .stack {
+  min-width: 0;
+}
 .help-fab {
   position: fixed;
   bottom: calc(var(--tabbar-height) + 16px + env(safe-area-inset-bottom));
