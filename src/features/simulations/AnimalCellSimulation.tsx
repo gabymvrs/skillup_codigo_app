@@ -117,6 +117,11 @@ export function AnimalCellSimulation() {
   const [selectedId, setSelectedId] = useState("nucleo"),
     [labels, setLabels] = useState(true),
     [challenge, setChallenge] = useState(false),
+    [challengeComplete, setChallengeComplete] = useState(false),
+    [round, setRound] = useState(1),
+    [score, setScore] = useState(0),
+    [attempts, setAttempts] = useState(0),
+    [answered, setAnswered] = useState(false),
     [targetIndex, setTargetIndex] = useState(1),
     [feedback, setFeedback] = useState(""),
     selected = organelles.find((organelle) => organelle.id === selectedId)!,
@@ -128,11 +133,25 @@ export function AnimalCellSimulation() {
       setFeedback(`Estrutura selecionada: ${organelle.name}.`);
       return;
     }
+    if (answered) {
+      setFeedback('Resposta registrada. Use "Próxima rodada" para continuar.');
+      return;
+    }
     if (organelle.id === target.id) {
-      setFeedback(`Correto: você encontrou ${target.name}.`);
-      setChallenge(false);
+      const point = attempts === 0;
+      if (point) setScore((value) => value + 1);
+      setAnswered(true);
+      setFeedback(
+        `Correto: ${target.name}. ${target.function} ${point ? "Você ganhou 1 ponto." : "Resposta encontrada após a dica."}`,
+      );
     } else {
-      setFeedback(`Você selecionou ${organelle.name}. Procure ${target.name}.`);
+      const nextAttempts = attempts + 1;
+      setAttempts(nextAttempts);
+      setFeedback(
+        nextAttempts === 1
+          ? `${organelle.name} não corresponde à função. Observe a forma e tente novamente.`
+          : `${organelle.name} ainda não. Dica: ${target.location}`,
+      );
     }
   }
 
@@ -142,6 +161,29 @@ export function AnimalCellSimulation() {
     );
     setTargetIndex((current + 1) % organelles.length);
     setChallenge(true);
+    setChallengeComplete(false);
+    setRound(1);
+    setScore(0);
+    setAttempts(0);
+    setAnswered(false);
+    setLabels(false);
+    setFeedback("");
+  }
+
+  function nextRound() {
+    if (round === 3) {
+      setChallenge(false);
+      setChallengeComplete(true);
+      setLabels(true);
+      setFeedback(
+        `Desafio concluído: ${score} de 3 pontos. Revise as funções e tente novamente para melhorar.`,
+      );
+      return;
+    }
+    setRound((value) => value + 1);
+    setTargetIndex((value) => (value + 2) % organelles.length);
+    setAttempts(0);
+    setAnswered(false);
     setFeedback("");
   }
 
@@ -149,6 +191,11 @@ export function AnimalCellSimulation() {
     setSelectedId("nucleo");
     setLabels(true);
     setChallenge(false);
+    setChallengeComplete(false);
+    setRound(1);
+    setScore(0);
+    setAttempts(0);
+    setAnswered(false);
     setTargetIndex(1);
     setFeedback("");
   }
@@ -172,14 +219,25 @@ export function AnimalCellSimulation() {
         <Button
           variant={challenge ? "secondary" : "outline"}
           aria-pressed={challenge}
-          onClick={() => (challenge ? setChallenge(false) : startChallenge())}
+          onClick={() => {
+            if (challenge) {
+              setChallenge(false);
+              setLabels(true);
+              setFeedback("Desafio encerrado.");
+            } else startChallenge();
+          }}
         >
-          {challenge ? "Encerrar desafio" : "Criar desafio"}
+          {challenge
+            ? "Encerrar desafio"
+            : challengeComplete
+              ? "Tentar novamente"
+              : "Criar desafio"}
         </Button>
         <label className="check-label">
           <input
             type="checkbox"
             checked={labels}
+            disabled={challenge}
             onChange={(event) => setLabels(event.target.checked)}
           />
           Mostrar nomes
@@ -187,8 +245,26 @@ export function AnimalCellSimulation() {
       </div>
 
       {challenge ? (
+        <div className="cell-challenge" aria-label="Desafio de organelas">
+          <div>
+            <span className="cell-details-kicker">
+              Rodada {round} de 3 · {score} {score === 1 ? "ponto" : "pontos"}
+            </span>
+            <p>
+              <strong>Qual estrutura realiza esta função?</strong>{" "}
+              {target.function}
+            </p>
+          </div>
+          {answered && (
+            <Button onClick={nextRound}>
+              {round === 3 ? "Ver resultado" : "Próxima rodada"}
+            </Button>
+          )}
+        </div>
+      ) : challengeComplete ? (
         <Notice>
-          <strong>Desafio:</strong> encontre {target.name} no modelo.
+          <strong>Resultado:</strong> {score} de 3 pontos. Os nomes voltaram a
+          aparecer para você revisar cada estrutura.
         </Notice>
       ) : (
         <Notice>

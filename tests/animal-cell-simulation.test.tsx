@@ -30,23 +30,29 @@ describe("Animal cell simulation", () => {
     const diagram = screen.getByRole("group", { name: /Modelo 2D/ });
 
     expect(within(diagram).getByText("Mitocôndria")).toBeVisible();
-    await user.click(screen.getByRole("checkbox", { name: "Mostrar nomes" }));
-    expect(within(diagram).queryByText("Mitocôndria")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Criar desafio" }));
-    expect(screen.getByText(/encontre Mitocôndria/)).toBeVisible();
+    expect(within(diagram).queryByText("Mitocôndria")).not.toBeInTheDocument();
+    expect(screen.getByText(/produção de ATP/)).toBeVisible();
+    expect(screen.getByText(/Rodada 1 de 3/)).toBeVisible();
+    expect(
+      screen.getByRole("checkbox", { name: "Mostrar nomes" }),
+    ).toBeDisabled();
 
     await user.click(
       screen.getByRole("button", { name: "Selecionar Complexo golgiense" }),
     );
     expect(
       screen.getByRole("status", { name: "Feedback da célula" }),
-    ).toHaveTextContent("Procure Mitocôndria");
+    ).toHaveTextContent("não corresponde à função");
     await user.click(
       screen.getByRole("button", { name: "Selecionar Mitocôndria" }),
     );
     expect(
       screen.getByRole("status", { name: "Feedback da célula" }),
-    ).toHaveTextContent("Correto: você encontrou Mitocôndria");
+    ).toHaveTextContent("Correto: Mitocôndria");
+    await user.click(screen.getByRole("button", { name: "Próxima rodada" }));
+    expect(screen.getByText(/Rodada 2 de 3/)).toBeVisible();
+    expect(screen.getByText(/produção e do transporte/)).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Reiniciar" }));
     expect(screen.getByRole("heading", { name: "Núcleo" })).toBeVisible();

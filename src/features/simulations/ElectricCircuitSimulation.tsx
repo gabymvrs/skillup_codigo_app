@@ -9,8 +9,15 @@ export function ElectricCircuitSimulation() {
   const [resistance, setResistance] = useState(20);
   const current = closed ? voltage / resistance : 0;
   const power = closed ? voltage * current : 0;
-  const brightness = Math.min(1, power / 4.05);
+  const brightness = Math.min(1, power / 8.1);
   const stateText = closed ? "fechado" : "aberto";
+  const lampState = !closed
+    ? "apagada"
+    : brightness < 0.3
+      ? "fraca"
+      : brightness < 0.7
+        ? "média"
+        : "forte";
 
   function reset() {
     setClosed(false);
@@ -72,36 +79,66 @@ export function ElectricCircuitSimulation() {
       <div className="circuit-workspace">
         <div
           className={`circuit-board ${closed ? "is-on" : "is-off"}`}
-          role="img"
-          aria-label={`Circuito ${stateText}, fonte de ${voltage} volts, resistência de ${resistance} ohms e corrente de ${current.toFixed(2)} ampère.`}
           style={{ "--lamp-brightness": brightness } as CSSProperties}
         >
-          <div className="circuit-wire wire-top" aria-hidden="true" />
-          <div className="circuit-wire wire-right" aria-hidden="true" />
-          <div className="circuit-wire wire-bottom" aria-hidden="true" />
-          <div className="circuit-wire wire-left" aria-hidden="true" />
-          <div className="circuit-battery" aria-hidden="true">
-            <span className="battery-positive">+</span>
-            <span className="battery-cell long" />
-            <span className="battery-cell short" />
-            <span className="battery-negative">−</span>
-            <small>{voltage} V</small>
-          </div>
-          <div className="circuit-lamp" aria-hidden="true">
-            <span className="lamp-glow" />
-            <span className="lamp-bulb">✕</span>
-            <small>Lâmpada</small>
-          </div>
+          <svg
+            className="circuit-schematic"
+            viewBox="0 0 640 360"
+            role="img"
+            aria-label={`Circuito ${stateText}, fonte de ${voltage} volts, resistência de ${resistance} ohms e corrente de ${current.toFixed(2)} ampère.`}
+          >
+            <path
+              className="circuit-path"
+              d="M 120 180 V 70 H 520 V 135 M 520 225 V 290 H 390 M 250 290 H 120 V 180"
+            />
+            {closed && (
+              <path
+                className="circuit-flow"
+                d="M 120 180 V 70 H 520 V 135 M 520 225 V 290 H 120 V 180"
+              />
+            )}
+
+            <g className="schematic-battery" aria-hidden="true">
+              <line x1="95" y1="150" x2="145" y2="150" />
+              <line x1="105" y1="180" x2="135" y2="180" />
+              <text x="83" y="154">+</text>
+              <text x="82" y="186">−</text>
+              <text x="120" y="215" textAnchor="middle">
+                {voltage} V
+              </text>
+            </g>
+
+            <g className="schematic-lamp" aria-hidden="true">
+              <circle className="lamp-halo" cx="520" cy="180" r="61" />
+              <circle className="lamp-glass" cx="520" cy="180" r="43" />
+              <path d="M 492 152 L 548 208 M 548 152 L 492 208" />
+              <text x="520" y="254" textAnchor="middle">
+                Lâmpada · {resistance} Ω
+              </text>
+            </g>
+
+            <g className="schematic-switch" aria-hidden="true">
+              <circle cx="250" cy="290" r="7" />
+              <circle cx="390" cy="290" r="7" />
+              <line
+                x1="257"
+                y1="290"
+                x2={closed ? 383 : 370}
+                y2={closed ? 290 : 242}
+              />
+              <text x="320" y="330" textAnchor="middle">
+                Chave {stateText}
+              </text>
+            </g>
+          </svg>
           <button
             type="button"
-            className="circuit-switch"
+            className="circuit-toggle"
             aria-label={`${closed ? "Abrir" : "Fechar"} chave do circuito`}
             aria-pressed={closed}
             onClick={() => setClosed((value) => !value)}
           >
-            <span className="switch-contact" aria-hidden="true" />
-            <span className="switch-lever" aria-hidden="true" />
-            <span>{closed ? "Abrir chave" : "Fechar chave"}</span>
+            {closed ? "Abrir circuito" : "Fechar circuito"}
           </button>
         </div>
 
@@ -126,7 +163,14 @@ export function ElectricCircuitSimulation() {
               <dt>Potência</dt>
               <dd>{power.toFixed(2)} W</dd>
             </div>
+            <div>
+              <dt>Brilho</dt>
+              <dd>{lampState}</dd>
+            </div>
           </dl>
+          <p className="circuit-formula" aria-label="Cálculo da corrente">
+            I = V ÷ R = {voltage} ÷ {resistance} = {current.toFixed(2)} A
+          </p>
         </article>
       </div>
 

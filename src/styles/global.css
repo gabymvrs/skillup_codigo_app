@@ -1712,6 +1712,23 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
 .cell-controls .check-label {
   margin: 0;
 }
+.cell-challenge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #8eb2ff;
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: #eef4ff;
+}
+.cell-challenge p {
+  margin: 5px 0 0;
+}
+.cell-challenge .button {
+  flex: none;
+}
 .cell-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
@@ -1864,6 +1881,12 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   color: var(--secondary);
   font-weight: 600;
 }
+@media (max-width: 640px) {
+  .cell-challenge {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
 .circuit-simulation-heading {
   gap: 16px;
 }
@@ -1913,11 +1936,93 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
 }
 .circuit-board {
   position: relative;
-  min-height: 360px;
+  display: grid;
+  min-height: 390px;
+  padding: 12px 12px 68px;
   overflow: hidden;
   border: var(--border);
   border-radius: 16px;
   background: linear-gradient(135deg, var(--surface-raised), var(--surface));
+}
+.circuit-schematic {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+.circuit-path {
+  fill: none;
+  stroke: #315a78;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 8;
+}
+.circuit-flow {
+  fill: none;
+  stroke: #ffb323;
+  stroke-dasharray: 4 20;
+  stroke-linecap: round;
+  stroke-width: 4;
+  animation: circuit-current 850ms linear infinite;
+}
+@keyframes circuit-current {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.schematic-battery line,
+.schematic-lamp path,
+.schematic-switch line {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+.schematic-battery text,
+.schematic-lamp text,
+.schematic-switch text {
+  fill: var(--secondary);
+  font-size: 18px;
+  font-weight: 700;
+}
+.schematic-lamp .lamp-halo {
+  fill: #ffd45f;
+  opacity: calc(var(--lamp-brightness) * 0.45);
+}
+.schematic-lamp .lamp-glass {
+  fill: color-mix(
+    in srgb,
+    #ffd45f calc(var(--lamp-brightness) * 100%),
+    var(--surface-raised)
+  );
+  stroke: #4d5b67;
+  stroke-width: 7;
+}
+.schematic-switch circle {
+  fill: #315a78;
+}
+.circuit-toggle {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  min-width: 180px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.circuit-toggle:hover,
+.circuit-toggle:focus-visible {
+  box-shadow: 0 0 0 4px var(--tertiary-100);
+}
+.circuit-board.is-on .circuit-toggle {
+  background: var(--surface-raised);
+  color: var(--primary);
 }
 .circuit-wire {
   position: absolute;
@@ -2135,6 +2240,20 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
 .circuit-readings dd {
   margin: 0;
   font-weight: 800;
+}
+.circuit-formula {
+  margin: 18px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--neutral-100);
+  color: var(--secondary) !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .circuit-flow {
+    animation: none;
+  }
 }
 .circuit-feedback {
   min-height: 44px;

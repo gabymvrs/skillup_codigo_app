@@ -20,6 +20,8 @@ describe("Electric circuit simulation", () => {
       screen.getByRole("heading", { name: "Circuito fechado" }),
     ).toBeVisible();
     expect(screen.getByText("0.30 A")).toBeVisible();
+    expect(screen.getByText("I = V ÷ R = 6 ÷ 20 = 0.30 A")).toBeVisible();
+    expect(screen.getByText("fraca")).toBeVisible();
     expect(
       screen.getByRole("status", { name: "Feedback do circuito" }),
     ).toHaveTextContent("A corrente está circulando");
@@ -35,6 +37,9 @@ describe("Electric circuit simulation", () => {
       screen.getByRole("button", { name: "Fechar chave do circuito" }),
     );
     expect(screen.getByText("2.70 W")).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: /Circuito fechado, fonte de 9 volts/ }),
+    ).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Reiniciar" }));
     expect(
