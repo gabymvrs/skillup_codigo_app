@@ -3912,6 +3912,18 @@ html[data-large-text="true"] {
   margin-top: 8px;
 }
 @media (max-width: 767px) {
+  html {
+    scroll-padding-top: calc(72px + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(
+      var(--tabbar-height) + 24px + env(safe-area-inset-bottom)
+    );
+  }
+  .page-content :is(button, a, input, select, textarea, [tabindex]) {
+    scroll-margin-top: calc(72px + env(safe-area-inset-top));
+    scroll-margin-bottom: calc(
+      var(--tabbar-height) + 24px + env(safe-area-inset-bottom)
+    );
+  }
   .social-overview-stats {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -4005,6 +4017,16 @@ html[data-large-text="true"] {
   }
   .academic-assistant .chat-compose {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .academic-suggestions .button {
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+  .academic-suggestions {
+    margin-inline: -4px;
+    padding-inline: 4px 52px;
+    scroll-padding-inline: 4px;
+    scroll-snap-type: x proximity;
   }
   .academic-support .card {
     min-width: 0;
@@ -4383,6 +4405,55 @@ html[data-large-text="true"] {
   align-items: center;
 }
 @media (max-width: 479px) {
+  .modal-fullscreen > header {
+    padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+  }
+  .modal-fullscreen-body {
+    padding: 18px 16px max(24px, env(safe-area-inset-bottom));
+  }
+  .lesson-session .modal-fullscreen-body > .stack {
+    padding-bottom: 20px;
+  }
+  .lesson-session fieldset {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .lesson-session .actions .button {
+    flex: 1 1 140px;
+    min-height: 46px;
+  }
+  .lesson-steps {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 2px 16px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .lesson-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .lesson-steps button,
+  .lesson-steps span {
+    flex: none;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+  .lesson-embedded-simulation {
+    margin-inline: -8px;
+    padding: 12px;
+  }
+  .cell-diagram {
+    min-height: 300px;
+  }
+  .circuit-board {
+    min-height: 300px;
+    padding-inline: 4px;
+  }
+  .circuit-schematic {
+    min-height: 250px;
+  }
   .portfolio-identity {
     gap: 16px;
   }
