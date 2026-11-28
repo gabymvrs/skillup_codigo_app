@@ -100,13 +100,23 @@ const planets: readonly Planet[] = [
   },
 ] as const;
 
+const sun = {
+  id: "sol",
+  name: "Sol",
+  description:
+    "É a estrela no centro do Sistema Solar e fornece luz e calor aos planetas.",
+  type: "Estrela",
+  lightTime: "Cerca de 8 minutos até a Terra",
+} as const;
+
 export function SolarSystemSimulation() {
   const [running, setRunning] = useState(false),
     [speed, setSpeed] = useState(1),
     [labels, setLabels] = useState(true),
     [selectedId, setSelectedId] = useState("terra"),
     [resetKey, setResetKey] = useState(0),
-    selected = planets.find((planet) => planet.id === selectedId)!,
+    selected = planets.find((planet) => planet.id === selectedId),
+    selectedName = selected?.name ?? sun.name,
     sceneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -186,11 +196,17 @@ export function SolarSystemSimulation() {
           key={resetKey}
           className={`solar-scene ${running ? "running" : "paused"}`}
           role="group"
-          aria-label={`Modelo 2D do Sistema Solar. ${running ? "Órbitas em movimento." : "Órbitas pausadas."} Planeta selecionado: ${selected.name}.`}
+          aria-label={`Modelo 2D do Sistema Solar. ${running ? "Órbitas em movimento." : "Órbitas pausadas."} Astro selecionado: ${selectedName}.`}
         >
-          <div className="solar-star" aria-hidden="true">
+          <button
+            type="button"
+            className={`solar-star ${selectedId === sun.id ? "selected" : ""}`}
+            aria-label="Selecionar Sol"
+            aria-pressed={selectedId === sun.id}
+            onClick={() => setSelectedId(sun.id)}
+          >
             Sol
-          </div>
+          </button>
           {planets.map((planet, index) => (
             <div
               className="solar-orbit"
@@ -227,23 +243,43 @@ export function SolarSystemSimulation() {
         </div>
 
         <article className="solar-planet-details" aria-live="polite">
-          <span className="solar-position">
-            {planets.indexOf(selected) + 1}º planeta a partir do Sol
-          </span>
-          <h4>{selected.name}</h4>
-          <p>{selected.description}</p>
-          <dl>
-            <div>
-              <dt>Uma volta ao redor do Sol</dt>
-              <dd>{selected.year}</dd>
-            </div>
-            <div>
-              <dt>Posição no modelo</dt>
-              <dd>
-                Órbita {planets.indexOf(selected) + 1} de {planets.length}
-              </dd>
-            </div>
-          </dl>
+          {selected ? (
+            <>
+              <span className="solar-position">
+                {planets.indexOf(selected) + 1}º planeta a partir do Sol
+              </span>
+              <h4>{selected.name}</h4>
+              <p>{selected.description}</p>
+              <dl>
+                <div>
+                  <dt>Uma volta ao redor do Sol</dt>
+                  <dd>{selected.year}</dd>
+                </div>
+                <div>
+                  <dt>Posição no modelo</dt>
+                  <dd>
+                    Órbita {planets.indexOf(selected) + 1} de {planets.length}
+                  </dd>
+                </div>
+              </dl>
+            </>
+          ) : (
+            <>
+              <span className="solar-position">Centro do Sistema Solar</span>
+              <h4>{sun.name}</h4>
+              <p>{sun.description}</p>
+              <dl>
+                <div>
+                  <dt>Tipo de astro</dt>
+                  <dd>{sun.type}</dd>
+                </div>
+                <div>
+                  <dt>Tempo da luz</dt>
+                  <dd>{sun.lightTime}</dd>
+                </div>
+              </dl>
+            </>
+          )}
         </article>
       </div>
     </section>

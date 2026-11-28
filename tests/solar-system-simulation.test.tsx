@@ -13,7 +13,7 @@ describe("Solar System simulation", () => {
     ).toBeVisible();
     expect(
       screen.getByRole("group", {
-        name: /Órbitas pausadas\. Planeta selecionado: Terra/,
+        name: /Órbitas pausadas\. Astro selecionado: Terra/,
       }),
     ).toBeVisible();
     expect(screen.getByRole("heading", { name: "Terra" })).toBeVisible();
@@ -30,7 +30,7 @@ describe("Solar System simulation", () => {
     await user.click(screen.getByRole("button", { name: "Iniciar órbitas" }));
     expect(
       screen.getByRole("group", {
-        name: /Órbitas em movimento\. Planeta selecionado: Terra/,
+        name: /Órbitas em movimento\. Astro selecionado: Terra/,
       }),
     ).toBeVisible();
     expect(
@@ -49,7 +49,15 @@ describe("Solar System simulation", () => {
     expect(screen.getByRole("heading", { name: "Marte" })).toBeVisible();
     expect(screen.getByText("4º planeta a partir do Sol")).toBeVisible();
     expect(
-      screen.getByRole("group", { name: /Planeta selecionado: Marte/ }),
+      screen.getByRole("group", { name: /Astro selecionado: Marte/ }),
+    ).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Selecionar Sol" }));
+    expect(screen.getByRole("heading", { name: "Sol" })).toBeVisible();
+    expect(screen.getByText("Centro do Sistema Solar")).toBeVisible();
+    expect(screen.getByText("Cerca de 8 minutos até a Terra")).toBeVisible();
+    expect(
+      screen.getByRole("group", { name: /Astro selecionado: Sol/ }),
     ).toBeVisible();
   });
 
