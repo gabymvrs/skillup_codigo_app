@@ -1569,6 +1569,7 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   aspect-ratio: 1;
   border: 1px solid #9ba8cf55;
   border-radius: 50%;
+  pointer-events: none;
   transform: translate(-50%, -50%) rotate(var(--solar-angle));
   animation: solar-orbit-turn var(--solar-duration) linear infinite;
 }
@@ -1601,6 +1602,7 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   padding: 4px;
   border: 0;
   border-radius: 18px;
+  pointer-events: auto;
   transform: translateY(-50%) rotate(var(--solar-counter-angle));
   background: #071331cc;
   color: white;
