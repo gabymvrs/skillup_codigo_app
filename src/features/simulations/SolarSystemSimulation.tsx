@@ -199,7 +199,8 @@ export function SolarSystemSimulation() {
                 {
                   "--solar-orbit": `${planet.orbit}%`,
                   "--solar-duration": `${planet.duration}s`,
-                  "--solar-delay": `${-(index / planets.length) * planet.duration}s`,
+                  "--solar-angle": `${(index / planets.length) * 360}deg`,
+                  "--solar-counter-angle": `${-(index / planets.length) * 360}deg`,
                 } as CSSProperties
               }
             >
