@@ -42,8 +42,8 @@ describe("Solar System simulation", () => {
     expect(screen.getByRole("slider", { name: "Velocidade: 2×" })).toHaveValue(
       "2",
     );
-    expect(venusOrbit).toHaveStyle({ "--solar-delay": "-0.4375s" });
-    expect(earthOrbit).toHaveStyle({ "--solar-delay": "-1.25s" });
+    expect(venusOrbit).toHaveStyle({ "--solar-delay": "-0.875s" });
+    expect(earthOrbit).toHaveStyle({ "--solar-delay": "-2.5s" });
 
     await user.click(screen.getByRole("button", { name: "Selecionar Marte" }));
     expect(screen.getByRole("heading", { name: "Marte" })).toBeVisible();

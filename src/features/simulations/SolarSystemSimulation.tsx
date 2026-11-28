@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button, Notice } from "../../components/ui";
 
 type Planet = {
@@ -106,7 +106,18 @@ export function SolarSystemSimulation() {
     [labels, setLabels] = useState(true),
     [selectedId, setSelectedId] = useState("terra"),
     [resetKey, setResetKey] = useState(0),
-    selected = planets.find((planet) => planet.id === selectedId)!;
+    selected = planets.find((planet) => planet.id === selectedId)!,
+    sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    sceneRef.current
+      ?.querySelectorAll<HTMLElement>(".solar-orbit, .solar-planet")
+      .forEach((element) =>
+        element
+          .getAnimations?.()
+          .forEach((animation) => animation.updatePlaybackRate(speed)),
+      );
+  }, [speed, resetKey]);
 
   function reset() {
     setRunning(false);
@@ -171,6 +182,7 @@ export function SolarSystemSimulation() {
 
       <div className="solar-workspace">
         <div
+          ref={sceneRef}
           key={resetKey}
           className={`solar-scene ${running ? "running" : "paused"}`}
           role="group"
@@ -186,8 +198,8 @@ export function SolarSystemSimulation() {
               style={
                 {
                   "--solar-orbit": `${planet.orbit}%`,
-                  "--solar-duration": `${planet.duration / speed}s`,
-                  "--solar-delay": `${-(index / planets.length) * (planet.duration / speed)}s`,
+                  "--solar-duration": `${planet.duration}s`,
+                  "--solar-delay": `${-(index / planets.length) * planet.duration}s`,
                 } as CSSProperties
               }
             >
