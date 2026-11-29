@@ -1285,10 +1285,35 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   border-bottom: var(--border);
 }
 @media (max-width: 640px) {
-  .may-steps { flex-direction: column; gap: 14px; width: 100%; }
-  .may-steps__step { min-height: 42px; }
-  .may-steps__body { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0; text-align: left; }
-  .may-steps__connector { top: calc(var(--may-step-size) + 2px); left: calc(var(--may-step-size) / 2 - 2px); width: 4px; height: calc(100% - var(--may-step-size) + 14px); transform: none; }
+  .may-steps {
+    --may-step-size: 34px;
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    padding-inline: 2px;
+  }
+  .may-steps__step {
+    min-height: 68px;
+  }
+  .may-steps__body {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 7px;
+    padding-inline: 2px;
+    text-align: center;
+  }
+  .may-steps__title {
+    max-width: 11ch;
+    font-size: 0.72rem;
+    line-height: 1.15;
+  }
+  .may-steps__connector {
+    top: calc(var(--may-step-size) / 2);
+    left: calc(50% + var(--may-step-size) / 2);
+    width: calc(100% - var(--may-step-size));
+    height: 4px;
+    transform: translateY(-50%);
+  }
   .simulation-journey-actions .button {
     flex: 1;
   }
