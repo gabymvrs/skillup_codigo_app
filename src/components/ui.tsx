@@ -58,6 +58,7 @@ import {
   LoaderCircle,
   Share2,
   Bookmark,
+  RefreshCw,
 } from "lucide-react";
 import { errorMessage } from "../lib/utils";
 const icons = {
@@ -111,6 +112,7 @@ const icons = {
   filter: Filter,
   folder: Folder,
   loading: LoaderCircle,
+  refresh: RefreshCw,
 };
 export function Icon({
   name,

@@ -748,6 +748,61 @@ a svg {
   background: color-mix(in srgb, var(--warning) 15%, white);
   font-size: var(--label);
 }
+.app-update-prompt {
+  position: fixed;
+  z-index: 70;
+  top: max(20px, env(safe-area-inset-top));
+  left: 50%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: min(720px, calc(100% - 32px));
+  padding: 14px;
+  border: 1px solid var(--primary-100);
+  border-radius: 16px;
+  transform: translateX(-50%);
+  background: var(--surface);
+  box-shadow: 0 18px 55px rgb(4 14 52 / 24%);
+}
+.app-update-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--tertiary-200);
+  color: var(--primary);
+}
+.app-update-prompt strong {
+  display: block;
+  color: var(--secondary);
+}
+.app-update-prompt p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: var(--label);
+}
+.app-update-actions {
+  display: flex;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .app-update-prompt {
+    top: max(10px, env(safe-area-inset-top));
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    width: calc(100% - 20px);
+    padding: 12px;
+  }
+  .app-update-actions {
+    grid-column: 1 / -1;
+  }
+  .app-update-actions .button {
+    flex: 1;
+    min-height: 44px;
+  }
+}
 .page-content {
   max-width: var(--content-width);
   margin: 0 auto;
