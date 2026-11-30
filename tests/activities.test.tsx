@@ -257,6 +257,19 @@ describe("Activities selected by pedagogical type", () => {
     expect(screen.getByRole("dialog")).toHaveTextContent(
       "Distinguir as regras das portas AND, OR e NOT",
     );
+    await user.click(
+      screen.getByRole("button", { name: "Informações da dinâmica" }),
+    );
+    const information = screen.getByRole("dialog", {
+      name: "Como funciona",
+    });
+    expect(information).toHaveFocus();
+    await user.click(
+      within(information).getByRole("button", { name: "Fechar informações" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Informações da dinâmica" }),
+    ).toHaveFocus();
     expect(screen.queryByText("Entrega obrigatória")).not.toBeInTheDocument();
     expect(
       screen.queryByText("Falta concluir a parte obrigatória."),

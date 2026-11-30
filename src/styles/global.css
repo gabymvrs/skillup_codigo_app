@@ -1138,21 +1138,34 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   width: min(1100px, 100%);
   margin: 0 auto;
 }
+.simulation-information-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(4 14 52 / 58%);
+  backdrop-filter: blur(4px);
+}
 .simulation-information {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  width: min(760px, 100%);
-  margin: -8px auto 0;
-  padding: 16px;
-  border: var(--border);
-  border-radius: var(--radius-md);
-  background: var(--neutral-100);
+  display: grid;
+  gap: 24px;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 48px);
+  padding: 30px;
+  overflow: auto;
+  border: 1px solid var(--primary-100);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgb(4 14 52 / 32%);
+  outline: none;
 }
 .simulation-information-close {
-  flex: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
   display: grid;
   place-items: center;
   width: 36px;
@@ -1166,11 +1179,24 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   background: var(--tertiary-200);
 }
 .simulation-information p {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
+  line-height: 1.65;
 }
 .simulation-information .button {
-  flex: none;
+  width: 100%;
+}
+.simulation-information h3 {
+  margin: 6px 40px 0 0;
+  color: var(--secondary);
+  font-size: 1.45rem;
+}
+.simulation-information-kicker {
+  color: var(--primary);
+  font-size: var(--label);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 .simulation-introduction,
 .simulation-quiz {
@@ -1305,13 +1331,8 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   .simulation-journey-actions .button {
     flex: 1;
   }
-  .simulation-information {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .simulation-information .button {
-    width: 100%;
-  }
+  .simulation-information-backdrop { padding: 16px; }
+  .simulation-information { padding: 26px 20px 20px; border-radius: 18px; }
   .simulation-info-button { top: 12px; right: 64px; width: 40px; height: 40px; }
   .simulation-highlights { gap: 8px; width: 100%; }
   .simulation-highlight { width: 100%; min-height: 92px; padding: 10px 4px; border-radius: 18px; }

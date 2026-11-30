@@ -27,7 +27,7 @@ import { ElectricCircuitSimulation } from "../features/simulations/ElectricCircu
 import { Steps } from "../components/ui/steps";
 import { initialAnswer, answerReady } from "../components/ExerciseFields";
 import type { ExerciseAnswer } from "../lib/types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../state/AuthContext";
 import { useData } from "../state/DataContext";
@@ -116,13 +116,30 @@ function SimulationJourney({
     [submitted, setSubmitted] = useState(false),
     [missingRequired, setMissingRequired] = useState(false),
     [infoOpen, setInfoOpen] = useState(false);
+  const infoButtonRef = useRef<HTMLButtonElement>(null);
+  const infoPanelRef = useRef<HTMLElement>(null);
   const quiz = simulationQuizzes[simulation.id];
   const highlights = simulationHighlights[simulation.id];
   const steps = ["Introdução", "Prática experimental", "Fixação"];
+  useEffect(() => {
+    if (!infoOpen) return;
+    const previousFocus = document.activeElement;
+    infoPanelRef.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setInfoOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected)
+        previousFocus.focus();
+    };
+  }, [infoOpen]);
   return (
     <div className="simulation-journey">
       <button
         type="button"
+        ref={infoButtonRef}
         className="simulation-info-button"
         aria-label="Informações da dinâmica"
         aria-expanded={infoOpen}
@@ -155,30 +172,48 @@ function SimulationJourney({
         </Notice>
       )}
       {infoOpen && (
-        <aside id="simulation-information" className="simulation-information">
-          <div>
-            <strong>Como funciona</strong>
-            <p>
-              Veja a introdução, faça a experiência e acerte a questão de
-              fixação para entregar a atividade.
-            </p>
-          </div>
-          <ActionLink
-            to="/app/aprenda/suporte"
-            icon="message"
-            variant="secondary"
+        <div
+          className="simulation-information-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setInfoOpen(false);
+          }}
+        >
+          <aside
+            id="simulation-information"
+            ref={infoPanelRef}
+            className="simulation-information"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="simulation-information-title"
+            tabIndex={-1}
           >
-            Tirar dúvida com o agente IA
-          </ActionLink>
-          <button
-            type="button"
-            className="simulation-information-close"
-            aria-label="Fechar informações"
-            onClick={() => setInfoOpen(false)}
-          >
-            <Icon name="x" size={20} />
-          </button>
-        </aside>
+            <button
+              type="button"
+              className="simulation-information-close"
+              aria-label="Fechar informações"
+              onClick={() => setInfoOpen(false)}
+            >
+              <Icon name="x" size={20} />
+            </button>
+            <div>
+              <span className="simulation-information-kicker">
+                Sobre a dinâmica
+              </span>
+              <h3 id="simulation-information-title">Como funciona</h3>
+              <p>
+                Veja a introdução, faça a experiência e acerte a questão de
+                fixação para entregar a atividade.
+              </p>
+            </div>
+            <ActionLink
+              to="/app/aprenda/suporte"
+              icon="message"
+              variant="secondary"
+            >
+              Tirar dúvida com o agente IA
+            </ActionLink>
+          </aside>
+        </div>
       )}
       <div className="simulation-journey-actions">
         <Button
