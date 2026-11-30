@@ -18,6 +18,7 @@ import { evaluateDemo } from "../src/services/learning";
 import originalPlans from "../src/data/lesson-plans.json";
 import enrichment from "../src/data/enrichment.json";
 import trackActivities from "../src/data/track-activities.json";
+import { AuthProvider } from "../src/state/AuthContext";
 
 const pendingLessons = [3040,3041,3042,4011,4012,3060,3061,3062,4015,4016,3070,3071,3072,4017,4018];
 
@@ -242,6 +243,41 @@ it("isolates the HTML teaching preview without allowing scripts", () => {
     "srcdoc",
     expect.stringContaining("<h1>Meu curso</h1>"),
   );
+});
+
+it("navigates the accessible theory index and shows the final summary", async () => {
+  const user = userEvent.setup();
+  function AccessibleTheory() {
+    const [step, setStep] = useState(0);
+    return (
+      <GuidedTheory
+        moduleId={id(3030)}
+        step={step}
+        onStep={setStep}
+        inputs={{ first: "", second: "" }}
+        onInputs={() => {}}
+        onComplete={() => {}}
+        resourceIds={[]}
+        disabled={false}
+      />
+    );
+  }
+  render(
+    <AuthProvider>
+      <AccessibleTheory />
+    </AuthProvider>,
+  );
+  expect(
+    screen.getByRole("navigation", { name: "Índice deste material" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Leitura: bloco 1 de 4")).toBeInTheDocument();
+  await user.click(
+    screen.getByRole("button", { name: /Resistência e relação/ }),
+  );
+  expect(screen.getByText("Leitura: bloco 4 de 4")).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Resumo final" }),
+  ).toBeInTheDocument();
 });
 
 it("introduces JavaScript input and conversion before debugging and the final code challenge", () => {

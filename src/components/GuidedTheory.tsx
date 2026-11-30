@@ -171,22 +171,69 @@ export function GuidedTheory({
   }, [index]);
   return (
     <section className="stack" aria-label="Teoria passo a passo">
-      <p>
-        <strong>Seu objetivo:</strong> {guide.objective}
-      </p>
+      <aside
+        className="theory-objective"
+        aria-labelledby={`objective-${moduleId}`}
+      >
+        <strong id={`objective-${moduleId}`}>Objetivo de aprendizagem</strong>
+        <p>{guide.objective}</p>
+      </aside>
       <details>
         <summary>O que preciso saber antes?</summary>
         <p>{guide.prerequisites}</p>
       </details>
       <ProgressBar
         value={Math.round(((index + 1) / guide.steps.length) * 100)}
-        label={`Teoria: passo ${index + 1} de ${guide.steps.length}`}
+        label={
+          current.readingMinutes
+            ? `Leitura: bloco ${index + 1} de ${guide.steps.length}`
+            : `Teoria: passo ${index + 1} de ${guide.steps.length}`
+        }
       />
+      {current.readingMinutes && (
+        <nav className="theory-index" aria-label="Índice deste material">
+          <strong>Neste material</strong>
+          <ol>
+            {guide.steps.map((item, itemIndex) => (
+              <li key={item.title}>
+                <button
+                  type="button"
+                  aria-current={itemIndex === index ? "step" : undefined}
+                  onClick={() => onStep(itemIndex)}
+                  disabled={disabled}
+                >
+                  <span>{itemIndex + 1}</span>
+                  {item.title}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <h3 ref={heading} tabIndex={-1}>
         {current.title}
       </h3>
+      {current.readingMinutes && (
+        <p className="small muted">{current.readingMinutes}</p>
+      )}
+      {current.keywords && (
+        <aside
+          className="theory-keywords"
+          aria-label="Palavras-chave deste bloco"
+        >
+          <strong>Palavras-chave</strong>
+          <ul>
+            {current.keywords.map((keyword) => (
+              <li key={keyword}>{keyword}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
       {moduleId === "00000000-0000-4000-8000-000000000302" && index === 1 && (
-        <div className="two-columns" aria-label="Diferença entre condição e instrução">
+        <div
+          className="two-columns"
+          aria-label="Diferença entre condição e instrução"
+        >
           <div className="card stack">
             <strong>Condição: verificar</strong>
             <p>“A luz está acesa?”</p>
@@ -199,9 +246,64 @@ export function GuidedTheory({
           </div>
         </div>
       )}
-      {current.text.split("\n\n").map((p, i) => (
-        <p key={i}>{p}</p>
+      {current.subsections?.map((section) => (
+        <section className="theory-subsection" key={section.title}>
+          <h4>{section.title}</h4>
+          {section.text.split("\n\n").map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </section>
       ))}
+      {current.text &&
+        current.text.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
+      {current.flow && (
+        <figure className="theory-visual card">
+          <figcaption>{current.flow.label}</figcaption>
+          <ol className="theory-flow">
+            {current.flow.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </figure>
+      )}
+      {current.comparison && (
+        <figure className="theory-visual">
+          <figcaption>{current.comparison.caption}</figcaption>
+          <div
+            className="theory-table-scroll"
+            role="region"
+            aria-label={current.comparison.caption}
+            tabIndex={0}
+          >
+            <table>
+              <thead>
+                <tr>
+                  {current.comparison.columns.map((column) => (
+                    <th scope="col" key={column}>
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {current.comparison.rows.map((row) => (
+                  <tr key={row.join("-")}>
+                    {row.map((cell, index) =>
+                      index === 0 ? (
+                        <th scope="row" key={cell}>
+                          {cell}
+                        </th>
+                      ) : (
+                        <td key={cell}>{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      )}
       {current.code && <TeachingCode source={current.code} />}
       {current.preview && (
         <figure>
@@ -259,7 +361,21 @@ export function GuidedTheory({
       )}
       {index === guide.steps.length - 1 && (
         <>
-          <p>{guide.next}</p>
+          {guide.summary ? (
+            <section
+              className="theory-summary"
+              aria-labelledby={`summary-${moduleId}`}
+            >
+              <h3 id={`summary-${moduleId}`}>Resumo final</h3>
+              <ul>
+                {guide.summary.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <p>{guide.next}</p>
+          )}
           <LearningResources ids={resourceIds} />
         </>
       )}

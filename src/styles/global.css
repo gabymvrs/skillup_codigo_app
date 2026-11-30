@@ -3059,6 +3059,148 @@ details summary {
 .reading-content p {
   color: var(--text);
 }
+.theory-keywords {
+  border-left: 3px solid var(--primary);
+  padding: 0.75rem 1rem;
+  background: var(--tertiary-200);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.theory-objective {
+  padding: 1rem;
+  border: var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--tertiary-100);
+}
+.theory-objective p {
+  margin: 0.4rem 0 0;
+}
+.theory-index {
+  padding: 1rem;
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+.theory-index ol {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+.theory-index button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.theory-index button:hover,
+.theory-index button[aria-current="step"] {
+  background: var(--tertiary-200);
+  color: var(--primary);
+}
+.theory-index button:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.theory-index button > span {
+  display: grid;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--neutral-100);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.theory-index button[aria-current="step"] > span {
+  background: var(--primary);
+  color: white;
+}
+.theory-summary {
+  padding: 1rem;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--tertiary-100);
+}
+.theory-summary h3 {
+  margin-top: 0;
+}
+.theory-summary li + li {
+  margin-top: 0.5rem;
+}
+.theory-keywords ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.55rem 0 0;
+}
+.theory-keywords li {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.875rem;
+}
+.theory-subsection {
+  max-width: 75ch;
+}
+.theory-subsection h4 {
+  margin-top: 1.4rem;
+}
+.theory-visual {
+  margin: 1rem 0;
+}
+.theory-visual figcaption {
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.theory-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  list-style-position: inside;
+  padding: 0;
+  margin: 0;
+}
+.theory-flow li {
+  border: var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.8rem;
+  background: var(--surface);
+}
+.theory-table-scroll {
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+.theory-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+.theory-table-scroll th,
+.theory-table-scroll td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: var(--border);
+  vertical-align: top;
+}
+.theory-table-scroll thead th {
+  background: var(--tertiary-200);
+}
+.theory-table-scroll tbody tr:last-child > * {
+  border-bottom: 0;
+}
 .standalone {
   max-width: 1000px;
   padding: 40px 20px;

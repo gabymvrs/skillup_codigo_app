@@ -1,5 +1,7 @@
 import guides from "../data/guided-theories.json";
 import curriculum from "../data/beginner-curriculum.json";
+import { expandedTheories } from "../data/expandedTheories";
+import { theoryAccessibility } from "../data/theoryAccessibility";
 export interface TheoryStep {
   title: string;
   text: string;
@@ -9,18 +11,56 @@ export interface TheoryStep {
   variables?: { name: string; value: string; type: string }[];
   trace?: string[];
   preview?: string;
+  readingMinutes?: string;
+  keywords?: string[];
+  subsections?: { title: string; text: string }[];
+  comparison?: {
+    caption: string;
+    columns: string[];
+    rows: string[][];
+  };
+  flow?: { label: string; items: string[] };
 }
 export interface GuidedTheory {
   objective: string;
   prerequisites: string;
   competency: string;
   next: string;
+  summary?: string[];
   steps: TheoryStep[];
 }
-export const guidedTheories = { ...guides, ...curriculum.guides } as Record<
-  string,
-  GuidedTheory
->;
+const accessibleExpandedTheories = Object.fromEntries(
+  Object.entries(expandedTheories).map(([moduleId, guide]) => {
+    const configs = theoryAccessibility[moduleId];
+    if (!configs) return [moduleId, guide];
+    let offset = 0;
+    const steps: TheoryStep[] = configs.map((config) => {
+      const source = guide.steps.slice(offset, offset + config.take);
+      offset += config.take;
+      const wordCount = source
+        .map((section) => section.text)
+        .join(" ")
+        .trim()
+        .split(/\s+/u).length;
+      return {
+        title: config.title,
+        text: "",
+        readingMinutes: `${Math.max(2, Math.ceil(wordCount / 160))} min de leitura`,
+        keywords: config.keywords,
+        subsections: source,
+        comparison: config.comparison,
+        flow: config.flow,
+      };
+    });
+    return [moduleId, { ...guide, steps }];
+  }),
+) as Record<string, GuidedTheory>;
+
+export const guidedTheories = {
+  ...guides,
+  ...curriculum.guides,
+  ...accessibleExpandedTheories,
+} as Record<string, GuidedTheory>;
 export const algorithmOrder = ["read", "sum", "mean", "show"];
 export interface LearningInputs {
   first: string;

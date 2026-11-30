@@ -4,6 +4,7 @@ import practicePacks from "./practice-packs.json";
 import enrichment from "./enrichment.json";
 import originalMaterials from "./legacy-materials.json";
 import beginnerCurriculum from "./beginner-curriculum.json";
+import { expandedTheories } from "./expandedTheories";
 import type { Material, Module, Question, Subject, Track } from "../lib/types";
 export const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -232,6 +233,10 @@ for (const update of beginnerCurriculum.modules) {
   const existing = modules.find((m) => m.id === update.id);
   if (existing) Object.assign(existing, update);
   else modules.push(update as Module);
+}
+for (const [moduleId, guide] of Object.entries(expandedTheories)) {
+  const module = modules.find((item) => item.id === moduleId);
+  if (module) module.body = guide.steps.map((step) => step.text).join("\n\n");
 }
 for (const q of questions)
   q.activity_type ??= (
