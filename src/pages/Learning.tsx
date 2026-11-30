@@ -114,6 +114,7 @@ function SimulationJourney({
     [answer, setAnswer] = useState<number | null>(null),
     [checked, setChecked] = useState(false),
     [submitted, setSubmitted] = useState(false),
+    [missingRequired, setMissingRequired] = useState(false),
     [infoOpen, setInfoOpen] = useState(false);
   const quiz = simulationQuizzes[simulation.id];
   const highlights = simulationHighlights[simulation.id];
@@ -141,16 +142,18 @@ function SimulationJourney({
           }))}
           current={step}
           clickable
-          onStepChange={setStep}
+          onStepChange={(nextStep) => {
+            setStep(nextStep);
+            setMissingRequired(false);
+          }}
         />
       </div>
-      <p className="simulation-required">
-        <Icon name={submitted ? "check" : "lock"} size={18} />
-        <strong>
-          {submitted ? "Atividade entregue" : "Entrega obrigatória"}
-        </strong>
-        {!submitted && <span>Complete as três etapas e acerte a fixação.</span>}
-      </p>
+      {missingRequired && (
+        <Notice tone="warning">
+          <strong>Falta concluir a parte obrigatória.</strong> Escolha uma
+          resposta na fixação antes de entregar.
+        </Notice>
+      )}
       {infoOpen && (
         <aside id="simulation-information" className="simulation-information">
           <div>
@@ -181,16 +184,31 @@ function SimulationJourney({
         <Button
           variant="outline"
           disabled={step === 0}
-          onClick={() => setStep(step - 1)}
+          onClick={() => {
+            setStep(step - 1);
+            setMissingRequired(false);
+          }}
         >
           ← Voltar
         </Button>
         {step < 2 ? (
-          <Button onClick={() => setStep(step + 1)}>Continuar →</Button>
+          <Button
+            onClick={() => {
+              setStep(step + 1);
+              setMissingRequired(false);
+            }}
+          >
+            Continuar →
+          </Button>
         ) : (
           <Button
-            disabled={answer === null || submitted}
+            disabled={submitted}
             onClick={() => {
+              if (answer === null) {
+                setMissingRequired(true);
+                return;
+              }
+              setMissingRequired(false);
               setChecked(true);
               if (answer === quiz.correct) setSubmitted(true);
             }}
@@ -270,6 +288,7 @@ function SimulationJourney({
                       setAnswer(index);
                       setChecked(false);
                       setSubmitted(false);
+                      setMissingRequired(false);
                     }}
                   />
                   <span>{option}</span>

@@ -1138,15 +1138,6 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   width: min(1100px, 100%);
   margin: 0 auto;
 }
-.simulation-required {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: -8px 0 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
 .simulation-information {
   position: relative;
   display: flex;
@@ -1180,9 +1171,6 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
 }
 .simulation-information .button {
   flex: none;
-}
-.simulation-required strong {
-  color: var(--text);
 }
 .simulation-introduction,
 .simulation-quiz {
@@ -1317,11 +1305,6 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   .simulation-journey-actions .button {
     flex: 1;
   }
-  .simulation-required {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
   .simulation-information {
     align-items: stretch;
     flex-direction: column;
@@ -1334,10 +1317,6 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   .simulation-highlight { width: 100%; min-height: 92px; padding: 10px 4px; border-radius: 18px; }
   .simulation-highlight strong { font-size: 1.15rem; }
   .simulation-objective { align-items: flex-start; padding: 16px; border-radius: 18px; }
-  .simulation-required span {
-    flex-basis: 100%;
-    padding-left: 26px;
-  }
 }
 .logic-simulation {
   padding-top: 8px;

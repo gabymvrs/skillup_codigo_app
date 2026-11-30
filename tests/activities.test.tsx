@@ -257,6 +257,10 @@ describe("Activities selected by pedagogical type", () => {
     expect(screen.getByRole("dialog")).toHaveTextContent(
       "Distinguir as regras das portas AND, OR e NOT",
     );
+    expect(screen.queryByText("Entrega obrigatória")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Falta concluir a parte obrigatória."),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Continuar →" }));
     expect(
       within(screen.getByRole("dialog")).getByRole("heading", {
@@ -268,6 +272,12 @@ describe("Activities selected by pedagogical type", () => {
       screen.getByRole("heading", {
         name: "Qual porta só liga a saída quando as duas entradas estão ligadas?",
       }),
+    ).toBeVisible();
+    await user.click(
+      screen.getByRole("button", { name: "Conferir e entregar →" }),
+    );
+    expect(
+      screen.getByText("Falta concluir a parte obrigatória."),
     ).toBeVisible();
     expect(
       screen.queryByRole("region", { name: "Filtros da prática" }),
