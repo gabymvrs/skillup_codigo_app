@@ -146,6 +146,9 @@ it("completes nine theory steps, five taught exercises and the mission before un
   for (const box of screen.getAllByRole("checkbox")) await user.click(box);
   await user.click(screen.getByRole("button", { name: "Finalizar atividade" }));
   await screen.findByText("Atividade concluída!");
+  expect(
+    screen.getByRole("status", { name: "XP ganho nesta lição" }),
+  ).toHaveTextContent(/\+\d+ XP/);
   await user.click(screen.getByRole("button", { name: "Continuar trilha" }));
   await waitFor(() =>
     expect(screen.getByRole("button", { name: /^Variáveis/ })).toBeEnabled(),

@@ -4648,6 +4648,50 @@ html[data-large-text="true"] {
   margin-inline: auto;
   padding-bottom: 32px;
 }
+.lesson-xp-earned {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid #efc95f;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff9df, #fff3b8);
+  color: #674500;
+  box-shadow: 0 10px 28px rgb(143 95 0 / 10%);
+}
+.lesson-xp-earned-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffd85c;
+  color: #735000;
+}
+.lesson-xp-earned strong,
+.lesson-xp-earned span {
+  display: block;
+}
+.lesson-xp-earned strong {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+.lesson-xp-earned div > span {
+  margin-top: 5px;
+  font-size: var(--label);
+  font-weight: 650;
+}
+.lesson-xp-earned.already-earned {
+  border-color: var(--neutral-300);
+  background: var(--neutral-100);
+  color: var(--muted);
+  box-shadow: none;
+}
+.lesson-xp-earned.already-earned .lesson-xp-earned-icon {
+  background: var(--neutral-200);
+  color: var(--muted);
+}
 .lesson-steps {
   display: flex;
   flex-wrap: wrap;

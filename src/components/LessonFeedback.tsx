@@ -2,7 +2,7 @@ import { guidedTheories, traceAverage } from "../lib/guidedLearning";
 import { useState } from "react";
 import type { Module, Question, ExerciseAnswer } from "../lib/types";
 import type { LessonPlan, LessonState } from "../lib/lessonTypes";
-import { Button, Notice } from "./ui";
+import { Button, Icon, Notice } from "./ui";
 import { LearningResources } from "./LearningResources";
 export function performanceLabel(score: number) {
   return score >= 90
@@ -68,9 +68,25 @@ export function LessonFeedback({
   return (
     <div className="stack">
       <h3>Atividade concluída!</h3>
+      <section
+        className={`lesson-xp-earned ${session.xp === 0 ? "already-earned" : ""}`}
+        role="status"
+        aria-label="XP ganho nesta lição"
+      >
+        <span className="lesson-xp-earned-icon" aria-hidden="true">
+          <Icon name="trophy" size={26} />
+        </span>
+        <div>
+          <strong>+{session.xp} XP</strong>
+          <span>
+            {session.xp > 0
+              ? "ganhos nesta lição"
+              : "recompensa já recebida anteriormente"}
+          </span>
+        </div>
+      </section>
       <Notice tone="success">
-        Teoria, prática e dinâmica concluídas. {session.xp} XP pela atividade
-        {session.xp === 0 ? " (já registrada anteriormente)" : ""}.
+        Teoria, prática e dinâmica concluídas.
       </Notice>
       <p>
         {score === null
