@@ -12,7 +12,13 @@ import {
   logicMissionReady,
 } from "../src/lib/logicLearning";
 import { guidedTheories, type LearningInputs } from "../src/lib/guidedLearning";
-import { id, questions, modules, exerciseAnswers } from "../src/data/catalog";
+import {
+  id,
+  questions,
+  modules,
+  materials,
+  exerciseAnswers,
+} from "../src/data/catalog";
 import { demoPlans } from "../src/services/lessonJourney";
 import { evaluateDemo } from "../src/services/learning";
 import originalPlans from "../src/data/lesson-plans.json";
@@ -41,6 +47,15 @@ it("provides at least five exercises and four guided steps in all 86 lesson plan
       expect(evaluateDemo(question, response as never), `${qid}: ${question.prompt}`).toBe(true);
     }
   }
+});
+
+it("uses the expanded electricity theory in the material library", () => {
+  const material = materials.find(
+    (item) => item.title === "Tensão, corrente e resistência",
+  )!;
+  expect(material.body.trim().split(/\s+/u).length).toBeGreaterThanOrEqual(800);
+  expect(material.body).toContain("diferença de potencial");
+  expect(material.body).not.toContain("Exercício:");
 });
 
 it("aligns logistics, biology and physics to their topics while retaining original questions and rewards", () => {

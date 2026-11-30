@@ -52,6 +52,18 @@ export const materials: Material[] = Object.entries(originalMaterials).flatMap(
       organization_id: null,
     })),
 );
+const expandedElectricity =
+  expandedTheories["00000000-0000-4000-8000-000000003030"];
+const electricityMaterial = materials.find(
+  (material) => material.title === "Tensão, corrente e resistência",
+);
+if (electricityMaterial) {
+  electricityMaterial.summary =
+    "Entenda como tensão, corrente e resistência determinam o comportamento de circuitos elétricos simples.";
+  electricityMaterial.body = expandedElectricity.steps
+    .map((step) => step.text)
+    .join("\n\n");
+}
 export const tracks: Track[] = [
   {
     id: id(200),
