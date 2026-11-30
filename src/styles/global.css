@@ -1839,19 +1839,50 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   overflow: hidden;
   border: var(--border);
   border-radius: var(--radius-sm);
-  background: #eff9f4;
+  background:
+    radial-gradient(circle at 50% 45%, #ffffff 0, #eef8f7 68%, #dceeed 100%);
 }
 .cell-body {
   position: absolute;
   inset: 7% 5%;
-  border: 7px solid #267f76;
+  border: 9px double #267f76;
   border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%;
   background:
     radial-gradient(circle at 22% 24%, #ffffff99 0 2px, transparent 3px),
     radial-gradient(circle at 78% 75%, #ffffff99 0 2px, transparent 3px),
-    #bde6d6;
-  box-shadow: inset 0 0 32px #267f7622;
+    radial-gradient(circle at 42% 70%, #4f9f8e22 0 3px, transparent 4px),
+    radial-gradient(circle at 67% 18%, #4f9f8e22 0 2px, transparent 3px),
+    linear-gradient(145deg, #d8f2e8, #a8ddcf);
+  box-shadow:
+    inset 0 0 46px #267f7638,
+    0 10px 28px #173e4a20;
 }
+.cell-body::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffffff88;
+  border-radius: inherit;
+}
+.cell-cytoplasm-texture {
+  position: absolute;
+  z-index: 1;
+  inset: 14% 12%;
+  pointer-events: none;
+}
+.cell-cytoplasm-texture i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b807166;
+  box-shadow: 12px 8px 0 -2px #3b807144, -9px 17px 0 -2px #3b807144;
+}
+.cell-cytoplasm-texture i:nth-child(1) { top: 12%; left: 16%; }
+.cell-cytoplasm-texture i:nth-child(2) { top: 18%; left: 82%; }
+.cell-cytoplasm-texture i:nth-child(3) { top: 70%; left: 16%; }
+.cell-cytoplasm-texture i:nth-child(4) { top: 78%; left: 74%; }
+.cell-cytoplasm-texture i:nth-child(5) { top: 48%; left: 90%; }
 .cell-organelle {
   --organelle-x: 50%;
   --organelle-y: 50%;
@@ -1875,6 +1906,7 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   font-weight: 700;
 }
 .cell-organelle-shape {
+  position: relative;
   display: block;
   width: clamp(20px, var(--organelle-width), 130px);
   height: clamp(18px, var(--organelle-height), 120px);
@@ -1883,14 +1915,40 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   background: var(--organelle-color);
   box-shadow: inset -5px -4px 8px #00000022;
 }
+.organelle-nucleo .cell-organelle-shape {
+  border: 5px double #4d347e;
+  background:
+    radial-gradient(circle at 57% 46%, #3f286b 0 13%, transparent 14%),
+    radial-gradient(circle at 35% 35%, #ffffff55 0 5%, transparent 6%),
+    radial-gradient(circle at center, #9a79ce, #68479c 72%);
+  box-shadow:
+    inset 0 0 18px #2f185c66,
+    0 5px 12px #2f185c35;
+}
+.organelle-nucleo .cell-organelle-shape::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e7dafa66 0 1px, transparent 2px);
+  background-size: 9px 9px;
+}
 .cell-organelle.bean .cell-organelle-shape {
-  border-radius: 60% 40% 58% 42%;
+  border-width: 4px;
+  border-radius: 58% 42% 55% 45% / 62% 48% 52% 38%;
   transform: rotate(-18deg);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--organelle-color) 0 7px,
-    color-mix(in srgb, var(--organelle-color) 68%, white) 8px 11px
-  );
+  background: linear-gradient(145deg, #f39a75, var(--organelle-color));
+  box-shadow: inset 0 0 10px #7b2e1e66, 0 4px 8px #7b2e1e25;
+}
+.cell-organelle.bean .cell-organelle-shape::after {
+  content: "";
+  position: absolute;
+  inset: 23% 13%;
+  border-top: 3px solid #8f3d2b;
+  border-bottom: 3px solid #8f3d2b;
+  border-radius: 50%;
+  transform: rotate(12deg) skewX(-18deg);
+  box-shadow: 0 7px 0 -1px #8f3d2b;
 }
 .cell-organelle.stack .cell-organelle-shape {
   border: 0;
@@ -1898,9 +1956,21 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   background: repeating-linear-gradient(
     0deg,
     transparent 0 4px,
-    var(--organelle-color) 5px 9px
+    #c77d14 5px 8px,
+    #f3c569 9px 11px
   );
-  box-shadow: none;
+  filter: drop-shadow(0 4px 3px #8b5c1733);
+}
+.organelle-golgi .cell-organelle-shape::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 20%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5ab45;
+  box-shadow: 4px 16px 0 -1px #e5ab45, -4px 29px 0 -2px #d99028;
 }
 .cell-organelle.network .cell-organelle-shape {
   border: 0;
@@ -1908,17 +1978,30 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   background: repeating-radial-gradient(
     ellipse at center,
     transparent 0 7px,
-    var(--organelle-color) 8px 11px,
+    #287b73 8px 11px,
     transparent 12px 15px
   );
-  box-shadow: none;
+  filter: drop-shadow(0 3px 2px #1d665f33);
+}
+.organelle-lisossomo .cell-organelle-shape {
+  background:
+    radial-gradient(circle at 36% 32%, #ffffffaa 0 12%, transparent 13%),
+    radial-gradient(circle, #e588b2, #b94278);
+  box-shadow: inset 0 0 9px #6c154066, 0 3px 6px #6c154033;
 }
 .cell-organelle.dot .cell-organelle-shape {
   border-width: 2px;
+  background: #294d80;
+  box-shadow:
+    11px 3px 0 -2px #315a92,
+    -9px 7px 0 -2px #315a92,
+    4px -9px 0 -2px #315a92,
+    -5px -7px 0 -3px #315a92;
 }
 .cell-organelle.edge .cell-organelle-shape {
+  border: 3px double #165f58;
   border-radius: 45%;
-  background: var(--organelle-color);
+  background: linear-gradient(90deg, #1d7169, #5fb3a8, #1d7169);
 }
 .cell-organelle:hover,
 .cell-organelle:focus-visible,

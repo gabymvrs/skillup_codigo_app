@@ -280,11 +280,18 @@ export function AnimalCellSimulation() {
           aria-label={`Modelo 2D de uma célula animal. Estrutura selecionada: ${selected.name}.`}
         >
           <div className="cell-body" aria-hidden="true" />
+          <div className="cell-cytoplasm-texture" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
           {organelles.map((organelle) => (
             <button
               key={organelle.id}
               type="button"
-              className={`cell-organelle ${organelle.shape} ${selectedId === organelle.id ? "selected" : ""}`}
+              className={`cell-organelle organelle-${organelle.id} ${organelle.shape} ${selectedId === organelle.id ? "selected" : ""}`}
               style={
                 {
                   "--organelle-x": `${organelle.x}%`,
