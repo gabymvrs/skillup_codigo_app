@@ -1246,6 +1246,21 @@ button.may-steps__body:disabled { cursor: default; opacity: 1; }
   color: var(--secondary);
   font-size: 1.45rem;
 }
+.simulation-information-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.simulation-information-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--primary-100);
+  border-radius: 50%;
+  background: var(--tertiary-200);
+  color: var(--primary);
+}
 .simulation-information-kicker {
   color: var(--primary);
   font-size: var(--label);

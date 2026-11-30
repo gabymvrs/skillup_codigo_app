@@ -196,9 +196,14 @@ function SimulationJourney({
               <Icon name="x" size={20} />
             </button>
             <div>
-              <span className="simulation-information-kicker">
-                Sobre a dinâmica
-              </span>
+              <div className="simulation-information-label">
+                <span className="simulation-information-icon" aria-hidden>
+                  <Icon name="info" size={20} />
+                </span>
+                <span className="simulation-information-kicker">
+                  Sobre a dinâmica
+                </span>
+              </div>
               <h3 id="simulation-information-title">Como funciona</h3>
               <p>
                 Veja a introdução, faça a experiência e acerte a questão de
